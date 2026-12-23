@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. M I Patwari National Fest 2027 — Photo Frame Generator</title>
+  <meta
+    name="description"
+    content="Upload your photo, adjust it cleanly inside the frame, and download your official Dr. M I Patwari National Fest 2027 profile frame."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-pill">DIU • DR. M I PATWARI NATIONAL FEST 2027</div>
+      <h1>Create Your Fest Photo Frame</h1>
+      <p>
+        Upload your photo, position it inside the circle, and download a high-resolution frame ready
+        for Facebook, LinkedIn, and Instagram. Your photo stays 100% on your device.
+      </p>
+    </header>
+
+    <main class="studio">
+      <!-- Left / Top: Live Canvas Stage -->
+      <section class="stage-card" aria-label="Photo frame preview">
+        <div class="canvas-wrapper" id="dropZone">
+          <canvas
+            id="frameCanvas"
+            width="2000"
+            height="2000"
+            aria-label="Interactive photo frame preview"
+          ></canvas>
+
+          <button
+            type="button"
+            class="empty-overlay"
+            id="emptyOverlay"
+            aria-label="Upload your photo"
+          >
+            <span class="upload-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+            </span>
+            <span class="empty-title">Click or drop your photo here</span>
+            <span class="empty-sub">JPG, PNG, or WEBP</span>
+          </button>
+        </div>
+
+        <div class="stage-footer">
+          <span class="stage-hint" id="stageHint">
+            Drag to move • Scroll or pinch to zoom
+          </span>
+          <label class="guide-toggle">
+            <input type="checkbox" id="safeGuideToggle" />
+            <span>Face Guide</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Right / Bottom: Controls -->
+      <aside class="controls-card" aria-label="Frame controls">
+        <div class="control-block">
+          <div class="block-header">
+            <span class="step-badge">1</span>
+            <h2>Upload Photo</h2>
+          </div>
+
+          <input type="file" id="photoInput" accept="image/*" hidden />
+          <div class="upload-row">
+            <button type="button" class="btn btn-secondary btn-full" id="uploadBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+              <span id="uploadBtnText">Choose Photo</span>
+            </button>
+          </div>
+          <p class="helper-note" id="fileStatus">
+            Tip: Keep your face slightly above the bottom badge so the logo doesn't cover it.
+          </p>
+        </div>
+
+        <div class="control-block" id="adjustBlock">
+          <div class="block-header">
+            <span class="step-badge">2</span>
+            <h2>Adjust Position &amp; Size</h2>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="zoomRange">Zoom</label>
+              <span class="slider-value" id="zoomValue">100%</span>
+            </div>
+            <div class="slider-controls">
+              <button type="button" class="icon-btn" id="zoomOutBtn" aria-label="Zoom out">−</button>
+              <input
+                type="range"
+                id="zoomRange"
+                min="25"
+                max="350"
+                value="100"
+                step="1"
+                disabled
+              />
+              <button type="button" class="icon-btn" id="zoomInBtn" aria-label="Zoom in">+</button>
+            </div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <label for="rotateRange">Rotate</label>
+              <span class="slider-value" id="rotateValue">0°</span>
+            </div>
+            <div class="slider-controls">
+              <input
+                type="range"
+                id="rotateRange"
+                min="-180"
+                max="180"
+                value="0"
+                step="1"
+                disabled
+              />
+            </div>
+          </div>
+
+          <div class="quick-actions">
+            <button type="button" class="btn btn-ghost" id="rotateLeftBtn" disabled title="Rotate 90° Left">
+              ↺ 90°
+            </button>
+            <button type="button" class="btn btn-ghost" id="rotateRightBtn" disabled title="Rotate 90° Right">
+              ↻ 90°
+            </button>
+            <button type="button" class="btn btn-ghost" id="flipBtn" disabled title="Flip Horizontal">
+              ⇄ Flip
+            </button>
+            <button type="button" class="btn btn-ghost" id="resetBtn" disabled title="Reset Position">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <div class="block-header">
+            <span class="step-badge">3</span>
+            <h2>Download &amp; Share</h2>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-full" id="downloadBtn" disabled>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Download Frame (PNG)
+          </button>
+
+          <div class="secondary-download-row">
+            <button type="button" class="btn btn-facebook" id="fbShareBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.9h2.78l-.44 2.91h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94Z" />
+              </svg>
+              Share on Facebook
+            </button>
+          </div>
+
+          <div class="secondary-download-row">
+            <button type="button" class="btn btn-secondary" id="shareBtn" disabled hidden>
+              Share
+            </button>
+            <button type="button" class="btn btn-secondary" id="previewModalBtn" disabled>
+              Open Save Preview
+            </button>
+          </div>
+        </div>
+
+        <div class="control-block caption-block">
+          <div class="caption-top">
+            <span class="caption-title">Random Fest Caption</span>
+            <div class="caption-actions">
+              <button type="button" class="copy-link-btn" id="newCaptionBtn">↻ New Caption</button>
+              <button type="button" class="copy-link-btn" id="copyCaptionBtn">Copy</button>
+            </div>
+          </div>
+          <p class="caption-text" id="captionText"></p>
+          <p class="caption-hint">
+            Changes automatically every visit &amp; upload. Clicking Share on Facebook copies it to your clipboard.
+          </p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Save Preview Modal (helpful for Messenger / Facebook in-app browsers) -->
+  <div class="modal-backdrop" id="previewModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">Save Your Framed Photo</h3>
+        <button type="button" class="icon-btn" id="closeModalBtn" aria-label="Close preview">✕</button>
+      </div>
+      <p class="modal-tip">
+        On mobile or inside Facebook/Messenger, tap and hold the image below and choose
+        <strong>Save Image</strong>.
+      </p>
+      <img id="previewResultImg" alt="Final framed photo preview" />
+      <div class="modal-actions">
+        <a id="modalDownloadLink" class="btn btn-primary btn-full" download="national-fest-2027-frame.png">
+          Download PNG
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share on Facebook Modal -->
+  <div class="modal-backdrop" id="fbModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle">
+      <div class="modal-header">
+        <h3 id="fbModalTitle">Share on Facebook</h3>
+        <button type="button" class="icon-btn" id="closeFbModalBtn" aria-label="Close Facebook share dialog">✕</button>
+      </div>
+      <div class="fb-copied-banner" id="fbCopiedBanner">✓ Caption copied to your clipboard</div>
+      <p class="modal-tip">
+        Facebook doesn't allow websites to auto-fill post text or attach local images directly.
+        Download your framed photo below, open Facebook, <strong>paste (Ctrl+V)</strong> this caption, and attach your PNG:
+      </p>
+      <div class="fb-caption-box">
+        <p class="caption-text" id="fbModalCaption"></p>
+        <div class="caption-actions fb-caption-actions">
+          <button type="button" class="copy-link-btn" id="fbModalNewCaptionBtn">↻ New Caption</button>
+          <button type="button" class="copy-link-btn" id="fbModalCopyBtn">Copy Again</button>
+        </div>
+      </div>
+      <div class="modal-actions fb-modal-actions">
+        <button type="button" class="btn btn-primary btn-full" id="fbModalDownloadBtn">
+          1. Download Frame (PNG)
+        </button>
+        <a
+          id="fbOpenLink"
+          class="btn btn-facebook btn-full"
+          href="https://www.facebook.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          2. Open Facebook →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="frame-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
